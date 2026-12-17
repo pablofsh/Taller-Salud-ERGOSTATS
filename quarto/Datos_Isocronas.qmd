@@ -16,6 +16,7 @@ format:
     embed-resources: true
     self-contained-math: true
 
+bibliography: references.bib
 
 editor: visual
 execute: 
@@ -545,7 +546,7 @@ El primer paso del método E2SFCA consiste en estimar la relación entre la capa
 
 ## Calcular la población ponderada atendida por cada hospital
 
-La población potencialmente atendida por cada establecimiento se obtiene sumando la población de las zonas censales ubicadas dentro de su área de cobertura, ponderada por el peso de impedancia correspondiente a cada banda temporal.
+Según [@luo2009a], la población potencialmente atendida por cada establecimiento (proporción de médicos - oferta, según la población - demanda) se obtiene sumando la población de las zonas censales ubicadas dentro de su área de cobertura, ponderada por el peso de impedancia correspondiente a cada banda temporal.
 
 La expresión utilizada es:
 
@@ -554,7 +555,13 @@ $$R_j = \frac{S_j}{\sum_{k \in \{d_{kj} \in D_r\}} P_k W_r} \\
 
 donde:
 
-$S_j$ corresponde a la oferta disponible en el establecimiento $j$. $P_k$ representa la población de la zona censal $k$. $W_r$ corresponde al peso de impedancia asociado a cada banda temporal. $D_r$ representa cada una de las zonas de cobertura definidas por tiempo de viaje.
+- $S_j$ corresponde a la oferta disponible en el establecimiento $j$.
+
+- $P_k$ representa la población de la zona censal $k$.
+
+- $W_r$ corresponde al peso de impedancia asociado a cada banda temporal.
+
+- $D_r$ representa cada una de las zonas de cobertura definidas por tiempo de viaje.
 
 ```{r}
 step1 <- interseccion %>%
@@ -615,7 +622,7 @@ El segundo paso del método E2SFCA consiste en calcular la accesibilidad potenci
 
 ## Calcular la accesibilidad potencial por zona censal
 
-La accesibilidad potencial para una zona censal $i$ se define como:
+Según [@luo2009b], la accesibilidad potencial para una zona censal $i$ se define como:
 
 $$\begin{aligned}
 A_i^F
@@ -627,7 +634,11 @@ A_i^F
 
 donde:
 
-$A_i^F$ corresponde al nivel de accesibilidad de la zona censal $i$. $R_j$ representa la razón oferta-demanda del establecimiento $j$. $W_r$ corresponde al peso de impedancia asociado a la banda temporal de viaje.
+- $A_i^F$ corresponde al nivel de accesibilidad de la zona censal $i$.
+
+- $R_j$ representa la razón oferta-demanda del establecimiento $j$.
+
+- $W_r$ corresponde al peso de impedancia asociado a la banda temporal de viaje.
 
 ```{r}
 accesibilidad <- interseccion %>%
@@ -750,3 +761,9 @@ leaflet() |>
 ```
 
 Los puntos rojos representan zonas censales con niveles particularmente bajos de accesibilidad relativa, mientras que los puntos azules corresponden a las unidades de salud consideradas en el análisis.
+
+# Referencias 
+
+:::{#refs}
+:::
+
