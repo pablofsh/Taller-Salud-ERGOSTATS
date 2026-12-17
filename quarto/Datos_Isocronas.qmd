@@ -1,5 +1,5 @@
 ---
-title: "Taller Accesibilidad Atención Médica Primaria - Pichincha, Ecuador"
+title: "Medición de la accesibilidad espacial a los servicios de salud para el diseño de políticas públicas"
 author: 
   - name: Pablo Sarango
     email: sarangop@si.edu
