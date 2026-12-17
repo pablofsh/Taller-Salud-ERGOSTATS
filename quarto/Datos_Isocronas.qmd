@@ -355,7 +355,7 @@ iso <- bind_rows(st_read("../data/gpkg/isocronas_unidad_salud.gpkg"),
                  st_read("../data/gpkg/isocronas_unidad_salud_faltantes.gpkg"))
 ```
 
-## Calcular la capacidad de oferta por parroquia 
+## Calcular la capacidad de oferta por parroquia
 
 Posteriormente, se calculó el número total de médicos por parroquia y se asignó dicha capacidad a cada establecimiento mediante una unión espacial entre las unidades de salud y los límites parroquiales.
 
@@ -741,28 +741,67 @@ no_accesibles_puntos <- centroides_dmq %>%
 Finalmente, se representa la localización de las unidades de salud y de las zonas censales con baja accesibilidad mediante un mapa interactivo.
 
 ```{r}
+# Seleccionar escenario
+escenario_actual <- "mie_08"
 
-prr <- df %>% group_by(parroqu) %>% summarise()
+# Unir el índice de accesibilidad a los polígonos censales
+mapa_accesibilidad <- df %>%
+  left_join(
+    accesibilidad %>%
+      filter(escenario == escenario_actual) %>%
+      select(sec, accesibilidad, indice),
+    by = "sec"
+  ) %>%
+  st_transform(4326)
+
+# Crear paleta de colores
+pal <- colorNumeric(
+  palette = "RdYlGn",
+  domain = mapa_accesibilidad$indice,
+  na.color = "transparent"
+)
 
 leaflet() |>
   addTiles() |>
+  
+  # Polígonos de sectores censales
+  addPolygons(
+    data = mapa_accesibilidad,
+    fillColor = ~pal(indice),
+    fillOpacity = 0.75,
+    color = "white",
+    weight = 0.5,
+    popup = ~paste0(
+      "<b>Sector censal:</b> ", sec,
+      "<br><b>Parroquia:</b> ", parroqu,
+      "<br><b>Accesibilidad:</b> ",
+      round(accesibilidad, 4),
+      "<br><b>Índice Normalizado:</b> ",
+      round(indice, 3)
+    )
+  ) |>
+  
+  # Unidades de salud
   addCircleMarkers(
     data = unidad_salud_sf,
-    radius = 5,
-    color = "blue"
+    radius = 4,
+    color = "blue",
+    fillColor = "blue",
+    fillOpacity = 1,
+    stroke = FALSE,
+    popup = ~as.character(unicodigo)
   ) |>
-  addCircleMarkers(
-    data = no_accesibles_puntos,
-    radius = 5,
-    color = "red"
-  ) %>% 
-  addPolygons(
-    data = prr,
-    color = "purple",
+  
+  addLegend(
+    position = "bottomright",
+    pal = pal,
+    values = mapa_accesibilidad$indice,
+    title = paste("Índice de Accesibilidad para:", escenario_actual),
+    opacity = 0.8
   )
 ```
 
-Los puntos rojos representan zonas censales con niveles particularmente bajos de accesibilidad relativa, mientras que los puntos azules corresponden a las unidades de salud consideradas en el análisis.
+Los zonas rojas representan zonas censales con niveles particularmente bajos de accesibilidad relativa, mientras que los puntos azules corresponden a las unidades de salud consideradas en el análisis.
 
 # Referencias
 
