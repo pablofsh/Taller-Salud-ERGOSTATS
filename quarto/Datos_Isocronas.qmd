@@ -1,7 +1,26 @@
 ---
-title: "Untitled"
-format: html
+title: "Taller Accesibilidad Atención Médica Primaria - Pichincha, Ecuador"
+author: 
+  - name: Pablo Sarango
+    email: sarangop@si.edu
+    affiliation: 
+      - name: Smithsonian Tropical Research Institute 
+        url: https://striresearch.si.edu/aguasalud/es/home/
+format: 
+  html:
+    toc: true
+    toc-title: Tabla de contenidos
+    number-sections: false
+    theme: cosmo
+    page-layout: full 
+    embed-resources: true
+    self-contained-math: true
+
+
 editor: visual
+execute: 
+  echo: false
+  warning: false
 ---
 
 # Sección 1: Preparación de los datos espaciales
