@@ -95,7 +95,10 @@ Los centroides permiten representar cada zona censal mediante un único punto. E
 ```{r}
 centroides_dmq <- st_centroid(df) %>%
   st_transform(4326) %>%
-  select(sec, poblacion)
+  select(sec, poblacion) 
+
+# sec: Código único de identificación del sector censal
+# poblacion: Número de habitantes en el sector censal
 ```
 
 ## Visualizar los centroides de las zonas censales
