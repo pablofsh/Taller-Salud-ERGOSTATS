@@ -17,6 +17,6 @@
 # Folders  
 
 data/
-img/
 ref/
 rosm.cache/
+.Rproj.user
