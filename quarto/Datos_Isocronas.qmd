@@ -38,11 +38,11 @@ execute:
 En esta sección se cargan las librerías necesarias para el procesamiento de datos espaciales, la manipulación de tablas, la visualización cartográfica y el acceso a la API de HERE.
 
 ```{r}
-library(sf)
-library(tidyverse)
-library(leaflet)
-library(hereR)
-library(lubridate)
+library(sf)          # Manipulación de datos espaciales
+library(tidyverse)   # Manipulación y transformación de datos
+library(leaflet)     # Mapas interactivos
+library(hereR)       # API de HERE — generación de isócronas
+library(lubridate)   # Manejo de fechas y horas
 ```
 
 ## Importar las unidades de salud
