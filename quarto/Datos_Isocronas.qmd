@@ -128,7 +128,7 @@ La API de HERE requiere una llave de autenticación para realizar solicitudes de
 #set_key(here_key)
 ```
 
-# Sección 3: Generación de isócronas de acceso a servicios de salud
+# Sección 3: Generación de isócronas de acceso a servicios de salud - NO EJECUTAR
 
 ::: callout-note
 ## Objetivos de esta sección
@@ -137,6 +137,8 @@ La API de HERE requiere una llave de autenticación para realizar solicitudes de
 2.  Incorporar condiciones de tráfico para simular tiempos reales de desplazamiento.
 3.  Almacenar todas las isócronas en un único archivo geoespacial.
 :::
+
+La siguiente sección es demostrativa y no requiere ser ejecutada. Las isocronas necesarias se importarán en la siguiente sección.
 
 ## Definir escenarios temporales
 
