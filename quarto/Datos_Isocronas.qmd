@@ -98,6 +98,15 @@ centroides_dmq <- st_centroid(df) %>%
   select(sec, poblacion)
 ```
 
+## Visualizar los centroides de las zonas censales
+
+```{r}
+centroides_dmq %>%  
+  leaflet() %>% 
+  addTiles() %>% 
+  addCircleMarkers(data = centroides_dmq)
+```
+
 # Sección 2: Configuración de la API de HERE
 
 ::: callout-note
