@@ -29,7 +29,7 @@ execute:
 ## Objetivos de esta sección
 
 1.  Importar las unidades de salud y las zonas censales de la provincia de Pichincha.
-2.  Convertir las unidades de salud en objetos espaciales compatibles con análisis geográficos.
+2.  Convertir las unidades de salud en objetos espaciales `sf`.
 3.  Preparar los centroides de las zonas censales que serán utilizados en etapas posteriores del análisis de accesibilidad.
 :::
 
