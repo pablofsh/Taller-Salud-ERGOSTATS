@@ -55,7 +55,7 @@ Para poder realizar operaciones espaciales, estas coordenadas se transforman a u
 ```{r}
 # Importar unidades de salud
 unidad_salud <- read_csv(
-  "../data/cs_pichincha_isocronas_input.csv"
+  "../data/csv/cs_pichincha_isocronas_input.csv"
 )
 
 # Convertir tabla a objeto espacial
@@ -362,7 +362,7 @@ Posteriormente, se calculó el número total de médicos por parroquia y se asig
 Una parroquia es una división político-territorial en Ecuador, similar a un *city district.*
 
 ```{r}
-parroquias <- read_csv("../data/capacidad_pichincha_parroquias.csv")
+parroquias <- read_csv("../data/csv/capacidad_pichincha_parroquias.csv")
 
 parroquias <- parroquias %>% 
   mutate(
