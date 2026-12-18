@@ -1,4 +1,22 @@
-.Rproj.user
+# History files
 .Rhistory
+.Rapp.history
+
+# Session data files
 .RData
+.RDataTmp
 .Ruserdata
+
+# Specific extensions
+*.html
+*.qgz
+*.docx
+*.Rproj
+*.pptx
+
+# Folders  
+
+data/
+ref/
+.Rproj.user/
+rosm.cache/
