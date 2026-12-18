@@ -11,10 +11,10 @@ format:
     toc-depth: 3
     smooth-scroll: true
     title-block-banner: true
-    title-block-logo: logo.png
+    title-block-logo: img/logo.png
     df-print: kable
     code-fold: show
-    css: styles.css
+    css: data/styles.css
 execute:
   echo: true
   warning: false
@@ -35,24 +35,24 @@ Running both methods side by side lets us evaluate how the choice of catchment g
 ::: callout-note
 ## Workshop objectives
 
-1. Prepare spatial data for an accessibility analysis in Pichincha province.
-2. Build catchment areas using isochrones and Euclidean buffers.
-3. Assign doctor supply and census demand to each catchment.
-4. Compute the E2SFCA accessibility index under both approaches.
-5. Identify coverage gaps and compare the spatial patterns produced by each method.
+1.  Prepare spatial data for an accessibility analysis in Pichincha province.
+2.  Build catchment areas using isochrones and Euclidean buffers.
+3.  Assign doctor supply and census demand to each catchment.
+4.  Compute the E2SFCA accessibility index under both approaches.
+5.  Identify coverage gaps and compare the spatial patterns produced by each method.
 :::
 
----
+------------------------------------------------------------------------
 
 # Section 1: Data preparation
 
 ::: callout-note
 ## Objectives
 
-1. Import health facilities as spatial supply points.
-2. Import census zones representing the demand population.
-3. Map the population distribution across the study area.
-4. Ensure all datasets share a compatible coordinate reference system.
+1.  Import health facilities as spatial supply points.
+2.  Import census zones representing the demand population.
+3.  Map the population distribution across the study area.
+4.  Ensure all datasets share a compatible coordinate reference system.
 :::
 
 Before computing any accessibility measure we need clean, correctly projected spatial data. Health facilities are our supply points; census zone centroids represent where the population lives.
@@ -73,7 +73,7 @@ The facilities dataset is a CSV with longitude and latitude columns. We convert 
 
 ```{r unidades_salud}
 unidad_salud <- read_csv(
-  "../data/cs_pichincha_isocronas_input.csv"
+  "../data/csv/cs_pichincha_isocronas_input.csv"
 )
 
 # Geographic CRS — used with isochrones and leaflet
@@ -158,7 +158,7 @@ leaflet(df) |>
   )
 ```
 
----
+------------------------------------------------------------------------
 
 # Section 2: Catchment area construction
 
@@ -169,9 +169,9 @@ This is the first major methodological decision. We build catchment areas using 
 ::: callout-note
 ## Objectives
 
-1. Understand what isochrones represent and how they are generated.
-2. Load pre-computed isochrones for all 117 facilities.
-3. Map the total coverage of the isochrone network.
+1.  Understand what isochrones represent and how they are generated.
+2.  Load pre-computed isochrones for all 117 facilities.
+3.  Map the total coverage of the isochrone network.
 :::
 
 An isochrone is a polygon that encloses all points reachable within a given travel time from an origin, following the actual road network. This makes isochrones far more realistic than circles: they expand along highways and contract in areas with poor connectivity.
@@ -307,16 +307,16 @@ leaflet() |>
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ## 2B — Buffers (Euclidean distance based)
 
 ::: callout-note
 ## Objectives
 
-1. Generate circular catchment areas of 5, 10, and 15 km.
-2. Assess how much of the census territory they cover.
-3. Compare coverage against the isochrone approach.
+1.  Generate circular catchment areas of 5, 10, and 15 km.
+2.  Assess how much of the census territory they cover.
+3.  Compare coverage against the isochrone approach.
 :::
 
 Buffers are perfect circles centred on each facility. They ignore roads entirely and assume people travel in straight lines. This tends to overestimate accessibility in areas with poor connectivity (mountains, rivers, sparse roads) and underestimate it along major highways.
@@ -392,7 +392,7 @@ leaflet() |>
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ## Side-by-side comparison: isochrone vs buffer for one facility
 
@@ -436,23 +436,23 @@ leaflet() |>
   )
 ```
 
----
+------------------------------------------------------------------------
 
 # Section 3: Supply capacity
 
 ::: callout-note
 ## Objectives
 
-1. Import the doctor count table by parish.
-2. Compute total doctors per parish across six primary care specialties.
-3. Assign the parish-level supply to each health facility via spatial join.
-4. Attach supply information to both catchment area datasets.
+1.  Import the doctor count table by parish.
+2.  Compute total doctors per parish across six primary care specialties.
+3.  Assign the parish-level supply to each health facility via spatial join.
+4.  Attach supply information to both catchment area datasets.
 :::
 
 Doctor counts are reported at the parish level in the census. Each facility inherits the supply of the parish where it is located. We aggregate six specialties: general medicine, family medicine, pediatrics, obstetrics-gynecology, dentistry, and internal medicine.
 
 ```{r oferta}
-parroquias <- read_csv("../data/capacidad_pichincha_parroquias.csv")
+parroquias <- read_csv("../data/csv/capacidad_pichincha_parroquias.csv")
 
 parroquias <- parroquias %>%
   mutate(
@@ -494,16 +494,16 @@ buffers <- buffers_final %>%
   )
 ```
 
----
+------------------------------------------------------------------------
 
 # Section 4: Origin-destination matrix
 
 ::: callout-note
 ## Objectives
 
-1. Identify which census zone centroids fall within each catchment area.
-2. Retain only the closest band when a centroid falls inside multiple rings.
-3. Produce parallel matrices — one for isochrones, one for buffers.
+1.  Identify which census zone centroids fall within each catchment area.
+2.  Retain only the closest band when a centroid falls inside multiple rings.
+3.  Produce parallel matrices — one for isochrones, one for buffers.
 :::
 
 This step links supply to demand. A spatial join assigns each census centroid to every catchment ring it falls inside. When a centroid is covered by multiple concentric rings of the same facility we keep only the innermost one, because that represents the shortest travel time.
@@ -542,16 +542,16 @@ interseccion_buffers <- interseccion_buffers %>%
   ungroup()
 ```
 
----
+------------------------------------------------------------------------
 
 # Section 5: Spatial impedance weights
 
 ::: callout-note
 ## Objectives
 
-1. Define a Gaussian decay function to model how accessibility decreases with distance.
-2. Compute weights for each time or distance band.
-3. Assign weights to both matrices.
+1.  Define a Gaussian decay function to model how accessibility decreases with distance.
+2.  Compute weights for each time or distance band.
+3.  Assign weights to both matrices.
 :::
 
 The E2SFCA method weights each zone by how far it is from the facility: a zone in the innermost ring contributes more than one in the outermost ring. We model this friction with a **Gaussian decay function**:
@@ -593,11 +593,11 @@ interseccion_iso <- interseccion_iso %>%
 
 The weights decrease with travel time:
 
-| Band    | Midpoint | Weight |
-|---------|----------|--------|
-| 0–10 min  | 5 min  | `r peso_iso_10` |
-| 10–20 min | 15 min | `r peso_iso_20` |
-| 20–30 min | 25 min | `r peso_iso_30` |
+| Band      | Midpoint | Weight          |
+|-----------|----------|-----------------|
+| 0–10 min  | 5 min    | `r peso_iso_10` |
+| 10–20 min | 15 min   | `r peso_iso_20` |
+| 20–30 min | 25 min   | `r peso_iso_30` |
 
 ## Buffer weights (0–15 km)
 
@@ -619,23 +619,23 @@ interseccion_buffers <- interseccion_buffers %>%
   )
 ```
 
-| Band      | Midpoint  | Weight |
-|-----------|-----------|--------|
-| 0–5 km    | 2.5 km    | `r peso_buf_5` |
-| 5–10 km   | 7.5 km    | `r peso_buf_10` |
-| 10–15 km  | 12.5 km   | `r peso_buf_15` |
+| Band     | Midpoint | Weight          |
+|----------|----------|-----------------|
+| 0–5 km   | 2.5 km   | `r peso_buf_5`  |
+| 5–10 km  | 7.5 km   | `r peso_buf_10` |
+| 10–15 km | 12.5 km  | `r peso_buf_15` |
 
----
+------------------------------------------------------------------------
 
 # Section 6: E2SFCA index computation
 
 ::: callout-note
 ## Objectives
 
-1. Compute the weighted demand catchment for each facility (Step 1).
-2. Derive the supply-to-demand ratio per facility.
-3. Aggregate ratios to the census zone level (Step 2).
-4. Normalize the index relative to the regional mean.
+1.  Compute the weighted demand catchment for each facility (Step 1).
+2.  Derive the supply-to-demand ratio per facility.
+3.  Aggregate ratios to the census zone level (Step 2).
+4.  Normalize the index relative to the regional mean.
 :::
 
 The E2SFCA method has two steps. In **Step 1** we look from the supply side: given all the population each facility can serve, what is its doctor-to-population ratio? In **Step 2** we look from the demand side: adding up all the ratios a census zone can reach, what is its total accessibility score?
@@ -650,7 +650,7 @@ $$A_i = \sum_{j \in \{d_{ij} \leq d_0\}} R_j \cdot W_{ij}$$
 
 Note that $W_r$ does **not** cancel between the two steps: in Step 1 it down-weights distant demand in the denominator, and in Step 2 it down-weights distant supply in the numerator. The two operations act on different objects and in opposite directions.
 
----
+------------------------------------------------------------------------
 
 ## 6A — E2SFCA with isochrones
 
@@ -702,7 +702,7 @@ accesibilidad_iso <- interseccion_iso %>%
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ## 6B — E2SFCA with buffers
 
@@ -753,17 +753,17 @@ accesibilidad_buffers <- interseccion_buffers %>%
   )
 ```
 
----
+------------------------------------------------------------------------
 
 # Section 7: Results and comparison
 
 ::: callout-note
 ## Objectives
 
-1. Map the accessibility index from both methods.
-2. Identify and map zones with low accessibility under each method.
-3. Compare the coverage limitations of isochrones vs buffers.
-4. Reflect on what each method reveals — and conceals.
+1.  Map the accessibility index from both methods.
+2.  Identify and map zones with low accessibility under each method.
+3.  Compare the coverage limitations of isochrones vs buffers.
+4.  Reflect on what each method reveals — and conceals.
 :::
 
 ## Join indices to spatial polygons
@@ -1012,7 +1012,7 @@ leaflet() |>
 ## Discussion: isochrones vs buffers
 
 | Dimension | Isochrones | Buffers |
-|-----------|-----------|---------|
+|--------------------------|--------------------------|---------------------|
 | Catchment shape | Follows road network | Perfect circle |
 | Data requirements | Routing API + key | None |
 | Computation | Minutes to hours | Seconds |
@@ -1024,7 +1024,7 @@ leaflet() |>
 **A note on isochrone variability across time:** in this dataset the HERE API returned near-identical geometries for different departure times. This reflects a limitation in HERE's traffic coverage for this specific area, not a fundamental property of isochrones. In data-rich urban contexts (e.g. Bogotá, São Paulo) the differences between peak-hour and off-peak isochrones can be substantial and should be modelled explicitly.
 :::
 
----
+------------------------------------------------------------------------
 
 # Your turn: replicate the index for a single specialty
 
@@ -1041,8 +1041,8 @@ The available specialties in `capacidad_pichincha_parroquias.csv` are:
 
 To complete the exercise:
 
-1. Modify the supply assignment chunk so that `medicos` equals the count for your chosen specialty only.
-2. Re-run Sections 5, 6, and 7 with the new supply variable.
-3. Map the resulting index and compare the spatial pattern to the full-supply version.
+1.  Modify the supply assignment chunk so that `medicos` equals the count for your chosen specialty only.
+2.  Re-run Sections 5, 6, and 7 with the new supply variable.
+3.  Map the resulting index and compare the spatial pattern to the full-supply version.
 
 **Discussion questions:** Does the spatial concentration of low-access zones change? Which specialty produces the most unequal distribution? What does that imply for health policy in Pichincha?
